@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — GarageConnect AI{% endblock %}
+{% block content %}
+<h2>Welcome back, {{ owner }}</h2>
+
+<div class="grid">
+  <div class="card"><div class="kpi">{{ metrics.customers }}</div><div class="label">Customers</div></div>
+  <div class="card"><div class="kpi">{{ metrics.vehicles }}</div><div class="label">Vehicles</div></div>
+  <div class="card"><div class="kpi">{{ metrics.appointments_pending }}</div><div class="label">Pending Approvals</div></div>
+  <div class="card"><div class="kpi">{{ metrics.appointments_approved }}</div><div class="label">Approved</div></div>
+  <div class="card"><div class="kpi">₹{{ "%.0f"|format(metrics.revenue_collected_inr) }}</div><div class="label">Collected</div></div>
+  <div class="card"><div class="kpi">{{ metrics.low_stock_items }}</div><div class="label">Low Stock</div></div>
+</div>
+
+<h3>Pending approvals ({{ pending|length }})</h3>
+{% if pending %}
+<table>
+  <thead><tr><th>ID</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for a in pending %}
+    <tr>
+      <td><code>{{ a.id[:8] }}</code></td>
+      <td>{{ a.preferred_date }}</td>
+      <td>{{ a.preferred_time.strftime("%H:%M") }}</td>
+      <td><span class="badge pending">{{ a.status }}</span></td>
+      <td>
+        <form method="post" action="/ui/appointments/{{ a.id }}/approve" style="display:inline">
+          <button class="ok">Approve</button>
+        </form>
+        <form method="post" action="/ui/appointments/{{ a.id }}/reject" style="display:inline">
+          <button class="danger">Reject</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No pending appointments.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<h2>Customers ({{ customers|length }})</h2>
+<table>
+  <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Telegram</th></tr></thead>
+  <tbody>
+  {% for c in customers %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.phone }}</td>
+      <td>{{ c.email or "—" }}</td>
+      <td>{{ c.telegram_id or "—" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

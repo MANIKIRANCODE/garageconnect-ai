@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<h2>Services ({{ services|length }})</h2>
+<table>
+  <thead><tr><th>Service</th><th>Description</th><th>Price ₹</th><th>Duration</th></tr></thead>
+  <tbody>
+  {% for s in services %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.description or "—" }}</td>
+      <td>₹{{ "%.0f"|format(s.price_inr) }}</td>
+      <td>{{ s.duration_minutes }} min</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

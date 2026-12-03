@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h2>Invoices</h2>
+
+{% if summary.get("error") %}
+<div class="card warn"><strong>Load error:</strong> {{ summary.get("error") }}</div>
+{% endif %}
+
+<div class="grid">
+  <div class="card"><div class="kpi">₹{{ "%.0f"|format(summary.get("total_invoiced_inr", 0)) }}</div><div class="label">Invoiced</div></div>
+  <div class="card"><div class="kpi">₹{{ "%.0f"|format(summary.get("total_collected_inr", 0)) }}</div><div class="label">Collected</div></div>
+  <div class="card"><div class="kpi">₹{{ "%.0f"|format(summary.get("outstanding_inr", 0)) }}</div><div class="label">Outstanding</div></div>
+</div>
+
+<table>
+  <thead><tr><th>ID</th><th>Total ₹</th><th>Paid ₹</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for i in invoices %}
+    <tr>
+      <td><code>{{ i.id[:8] }}</code></td>
+      <td>₹{{ "%.0f"|format(i.total_inr or 0) }}</td>
+      <td>₹{{ "%.0f"|format(i.paid_inr or 0) }}</td>
+      <td><span class="badge {{ i.status }}">{{ i.status }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

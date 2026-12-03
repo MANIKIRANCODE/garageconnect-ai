@@ -1,0 +1,1 @@
+"""ui package — Jinja2 server-rendered owner dashboard."""

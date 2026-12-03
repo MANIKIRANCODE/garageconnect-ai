@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<h2>Appointments ({{ appointments|length }})</h2>
+<table>
+  <thead><tr><th>ID</th><th>Date</th><th>Time</th><th>Customer</th><th>Vehicle</th><th>Service</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td><code>{{ a.short_id }}</code></td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time }}</td>
+      <td>{{ a.customer }}</td>
+      <td>{{ a.vehicle }}</td>
+      <td>{{ a.services }}</td>
+      <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+      <td>
+        {% if a.status == "pending" %}
+        <form method="post" action="/ui/appointments/{{ a.id }}/approve" style="display:inline">
+          <button class="ok">Approve</button>
+        </form>
+        <form method="post" action="/ui/appointments/{{ a.id }}/reject" style="display:inline">
+          <button class="danger">Reject</button>
+        </form>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

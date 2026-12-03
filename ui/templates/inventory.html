@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+<h2>Inventory ({{ items|length }} items)</h2>
+
+{% if alerts %}
+<div class="card warn">
+  <strong>Low-stock alerts:</strong>
+  <ul>
+    {% for a in alerts %}
+      <li>{{ a.part_name }} — have {{ a.quantity }}, reorder at {{ a.reorder_level }} → order ~{{ a.suggested_order_qty }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<table>
+  <thead><tr><th>Part</th><th>Part #</th><th>Qty</th><th>Unit ₹</th><th>Reorder at</th></tr></thead>
+  <tbody>
+  {% for i in items %}
+    <tr class="{% if i.is_low_stock %}low{% endif %}">
+      <td>{{ i.part_name }}</td>
+      <td>{{ i.part_number or "—" }}</td>
+      <td>{{ i.quantity }}</td>
+      <td>₹{{ "%.0f"|format(i.unit_price_inr) }}</td>
+      <td>{{ i.reorder_level }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

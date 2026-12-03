@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f6fa; color: #222; }
+header { background: #1f2937; color: #fff; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 18px; }
+header h1 a { color: #fff; text-decoration: none; }
+nav a { color: #cbd5e1; margin-right: 14px; text-decoration: none; font-size: 14px; }
+nav a:hover { color: #fff; }
+nav a.right { margin-left: auto; }
+main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+h2 { margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 16px; }
+.card.narrow { max-width: 380px; margin: 60px auto; }
+.card.warn { background: #fff7ed; border-left: 4px solid #f97316; }
+.kpi { font-size: 24px; font-weight: 700; }
+.label { color: #6b7280; font-size: 13px; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+th { background: #f9fafb; font-weight: 600; color: #374151; }
+tr.low td { background: #fff7ed; }
+.badge { padding: 2px 8px; border-radius: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge.pending { background: #fef3c7; color: #92400e; }
+.badge.approved { background: #d1fae5; color: #065f46; }
+.badge.completed { background: #dbeafe; color: #1e40af; }
+.badge.rejected { background: #fee2e2; color: #991b1b; }
+.badge.in_progress { background: #e0e7ff; color: #3730a3; }
+.badge.unpaid { background: #fee2e2; color: #991b1b; }
+.badge.paid { background: #d1fae5; color: #065f46; }
+button { padding: 6px 12px; border-radius: 6px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; font-size: 13px; }
+button.ok { background: #16a34a; color: #fff; border-color: #15803d; }
+button.danger { background: #dc2626; color: #fff; border-color: #b91c1c; }
+button:hover { opacity: 0.9; }
+form label { display: block; margin-bottom: 12px; font-size: 14px; }
+form input { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+.error { color: #b91c1c; background: #fee2e2; padding: 8px 12px; border-radius: 6px; }
+.muted { color: #6b7280; }
+code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Ask AI{% endblock %}
+{% block content %}
+<h2>Ask the AI</h2>
+<p class="muted">Same multi-agent graph the Telegram customers use.</p>
+
+<form method="post" action="/ui/chat">
+  <input name="message" value="{{ user_text }}" placeholder="e.g. how much is an oil change?" style="width:70%" required>
+  <button type="submit">Send</button>
+</form>
+
+{% if reply %}
+<div class="card">
+  <strong>You:</strong> {{ user_text }}
+  <hr>
+  <strong>AI:</strong> {{ reply }}
+</div>
+{% endif %}
+{% endblock %}
